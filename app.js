@@ -24,7 +24,7 @@ addEventListener('mouseup',e=>{const b=e.target.closest('button');if(b)setTimeou
 let sx=null;addEventListener('touchstart',e=>sx=e.touches[0].clientX);addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>60)go(cur+(d<0?1:-1))});
 $$('.reveal,.flip').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
 $$('.step').forEach(b=>b.onclick=()=>{$$('.step').forEach(x=>x.classList.toggle('on',x===b));$$('.proc .panel').forEach((p,i)=>p.classList.toggle('on',i==b.dataset.i))});
-const state={ver:'a',caf:'0',dose:'min',measure:'ptr',task:'both',x:'lessons',y:'ppm'};
+const state={ver:'a',caf:'0',dose:'min',measure:'ptr',task:'story',x:'lessons',y:'ppm'};
 $$('.tabs button').forEach(b=>b.onclick=()=>{const g=b.parentNode.dataset.group;state[g]=b.dataset.v;[...b.parentNode.children].forEach(x=>x.classList.toggle('on',x===b));draw(g)});
 const med=a=>{const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
 const rank=a=>a.map(v=>a.filter(u=>u<v).length+(a.filter(u=>u===v).length+1)/2);
